@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mensaje del Capitán Button</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #0f1318;
+      --surface:   #161d24;
+      --surface2:  #1c2530;
+      --border:    #2a3d4f;
+      --border2:   #3d5a6e;
+      --gold:      #c8a45a;
+      --gold2:     #e2c07a;
+      --gold3:     #f0d898;
+      --teal:      #4a9b8e;
+      --teal2:     #6abfb0;
+      --ink:       #c8d4d0;
+      --ink-dim:   #6a8a88;
+      --glow:      rgba(74, 155, 142, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'IM Fell English', Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Textura */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.8;
+    }
+
+    /* Viñeta azul marino */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, rgba(5,10,18,0.65) 100%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* Ondas de fondo muy sutiles */
+    .waves-bg {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 180px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      overflow: hidden;
+    }
+    .waves-bg svg { width: 200%; height: 100%; }
+    .wave1 { animation: waveflow 8s linear infinite; }
+    .wave2 { animation: waveflow 12s linear infinite reverse; opacity: 0.6; }
+    @keyframes waveflow {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .container {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 540px;
+      animation: arrive 0.8s ease forwards;
+    }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === TARJETA === */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 2.5rem 2.5rem 2rem;
+      position: relative;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 4px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(74,155,142,0.08);
+    }
+
+    /* Esquinas doradas */
+    .card::before, .card::after {
+      content: ''; position: absolute;
+      width: 40px; height: 40px;
+      border-color: var(--teal); border-style: solid; opacity: 0.4;
+    }
+    .card::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+    .card::after  { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+    .card-inner { position: relative; }
+    .card-inner::before, .card-inner::after {
+      content: ''; position: absolute;
+      width: 40px; height: 40px;
+      border-color: var(--teal); border-style: solid; opacity: 0.4;
+    }
+    .card-inner::before { top: 10px; right: 10px; border-width: 1px 1px 0 0; }
+    .card-inner::after  { bottom: 10px; left: 10px; border-width: 0 0 1px 1px; }
+
+    /* === CABECERA === */
+    .header { text-align: center; margin-bottom: 1.8rem; }
+
+    .eyebrow {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.62rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--teal2);
+      opacity: 0.7; margin-bottom: 0.8rem;
+    }
+
+    .anchor {
+      font-size: 2rem; margin-bottom: 0.4rem;
+      display: block;
+      animation: sway 6s ease-in-out infinite;
+      transform-origin: top center;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50%       { transform: rotate(4deg); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem; font-weight: 700; font-style: italic;
+      color: var(--gold2); letter-spacing: 0.02em;
+      line-height: 1.3; margin-bottom: 0.4rem;
+    }
+
+    .ship-name {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.68rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--teal2);
+      opacity: 0.6;
+    }
+
+    .ornament-divider {
+      text-align: center; color: var(--teal);
+      opacity: 0.45; font-size: 0.75rem;
+      letter-spacing: 0.4em; margin: 1.4rem 0;
+      user-select: none;
+    }
+
+    /* === BLOQUE DE CONTEXTO NARRATIVO === */
+    .log-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 2px;
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 1.3rem;
+      position: relative;
+    }
+
+    .log-label {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.58rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--teal2);
+      opacity: 0.65; margin-bottom: 0.8rem;
+    }
+
+    .log-text {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--ink-dim);
+      line-height: 1.75;
+    }
+
+    .log-text em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .log-signature {
+      margin-top: 1rem;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--ink-dim);
+      opacity: 0.7;
+    }
+
+    /* Separador morse decorativo */
+    .morse-deco {
+      text-align: center;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--teal);
+      opacity: 0.35;
+      margin: 1.2rem 0;
+      user-select: none;
+    }
+
+    /* === BLOQUE DE AUDIO === */
+    .audio-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.4rem 1.5rem;
+    }
+
+    .block-label {
+      font-family: 'Special Elite', monospace;
+      font-size: 0.6rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold);
+      opacity: 0.65; margin-bottom: 1rem;
+    }
+
+    /* Visualizador tipo morse: puntos y rayas */
+    .morse-vis {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .dot, .dash {
+      background: var(--teal);
+      border-radius: 10px;
+      opacity: 0.2;
+      transition: opacity 0.3s;
+    }
+    .dot  { width: 6px; height: 6px; border-radius: 50%; }
+    .dash { width: 18px; height: 6px; }
+
+    .morse-playing .dot,
+    .morse-playing .dash { opacity: 0.75; }
+
+    .morse-playing .dot:nth-child(1)  { animation: blink 0.6s 0.00s ease-in-out infinite; }
+    .morse-playing .dash:nth-child(2) { animation: blink 1.4s 0.15s ease-in-out infinite; }
+    .morse-playing .dot:nth-child(3)  { animation: blink 0.6s 0.35s ease-in-out infinite; }
+    .morse-playing .dot:nth-child(4)  { animation: blink 0.6s 0.50s ease-in-out infinite; }
+    .morse-playing .dash:nth-child(5) { animation: blink 1.4s 0.70s ease-in-out infinite; }
+    .morse-playing .dot:nth-child(6)  { animation: blink 0.6s 0.90s ease-in-out infinite; }
+    .morse-playing .dash:nth-child(7) { animation: blink 1.4s 1.05s ease-in-out infinite; }
+    .morse-playing .dot:nth-child(8)  { animation: blink 0.6s 1.25s ease-in-out infinite; }
+    .morse-playing .dash:nth-child(9) { animation: blink 1.4s 1.40s ease-in-out infinite; }
+    .morse-playing .dot:nth-child(10) { animation: blink 0.6s 1.60s ease-in-out infinite; }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.2; transform: scale(0.85); }
+      50%       { opacity: 1;   transform: scale(1); }
+    }
+
+    audio { display: none; }
+
+    .play-btn {
+      width: 100%; background: none;
+      border: 1px solid var(--border2); border-radius: 1px;
+      color: var(--teal2);
+      font-family: 'Special Elite', monospace;
+      font-size: 0.75rem; letter-spacing: 0.25em;
+      text-transform: uppercase; padding: 0.65rem 1rem;
+      cursor: pointer; transition: all 0.3s ease;
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    }
+    .play-btn:hover {
+      background: var(--glow); border-color: var(--teal2);
+      box-shadow: 0 0 12px rgba(74,155,142,0.15);
+    }
+
+    /* === PIE === */
+    .page-footer {
+      text-align: center; margin-top: 1.8rem;
+      font-family: 'Special Elite', monospace;
+      font-size: 0.6rem; letter-spacing: 0.2em;
+      color: var(--ink-dim); opacity: 0.25; text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Ondas decorativas de fondo -->
+<div class="waves-bg">
+  <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+    <path class="wave1" d="M0,80 C360,160 720,0 1080,80 C1260,120 1350,40 1440,80 L1440,180 L0,180 Z" fill="#4a9b8e"/>
+    <path class="wave2" d="M0,100 C240,60 480,140 720,100 C960,60 1200,140 1440,100 L1440,180 L0,180 Z" fill="#3d5a6e"/>
+  </svg>
+</div>
+
+<div class="container">
+  <div class="card">
+    <div class="card-inner">
+
+      <!-- CABECERA -->
+      <div class="header">
+        <div class="eyebrow">Archivo recuperado · Transmisión cifrada</div>
+        <span class="anchor">⚓</span>
+        <h1>El Curioso Caso<br>de Lusco Button</h1>
+        <div style="height:0.3rem"></div>
+        <div class="ship-name">Capitán L. Button · Alta Mar</div>
+      </div>
+
+      <div class="ornament-divider">— ⚓ —</div>
+
+      <!-- CONTEXTO NARRATIVO -->
+      <div class="log-block">
+        <div class="log-label">✦ Diario de a bordo · Entrada sin fechar</div>
+        <p class="log-text">
+          Antes de convertirse en detective, el Sr. Button surcó los mares durante años 
+          como capitán del bergantín <em>La Huella Escarlata</em>. En aquella época, 
+          cuando las palabras eran peligrosas, comunicaba sus mensajes más importantes 
+          en clave morse.<br><br>
+          Lo que escucharás a continuación es una de esas transmisiones. 
+          Fue interceptada hace décadas. Nadie la descifró entonces.<br><br>
+          Quizás tú puedas.
+        </p>
+        <div class="log-signature">— Archivo del Caso, Vol. I</div>
+      </div>
+
+      <div class="morse-deco">· · · — — — · · · &nbsp; · — · · &nbsp; — · &nbsp; · · — · · — ·</div>
+
+      <!-- REPRODUCTOR -->
+      <div class="audio-block">
+        <div class="block-label">✦ Transmisión morse</div>
+
+        <audio id="audioMorse"
+          src="https://drive.google.com/uc?export=download&id=1c-E50_fmNabQwQhqnd3wIvflekjFAyXS"
+          preload="auto">
+        </audio>
+
+        <div class="morse-vis" id="morseVis">
+          <div class="dot"></div>
+          <div class="dash"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dash"></div>
+          <div class="dot"></div>
+          <div class="dash"></div>
+          <div class="dot"></div>
+          <div class="dash"></div>
+          <div class="dot"></div>
+        </div>
+
+        <button class="play-btn" id="playBtn" onclick="toggleMorse()">
+          <span id="morseIcon">▶</span>
+          <span id="morseText">Escuchar transmisión</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+  <div class="page-footer">Caso abierto · Clasificado · Solo para tus ojos</div>
+</div>
+
+<script>
+  let isPlaying = false;
+
+  function toggleMorse() {
+    const audio = document.getElementById('audioMorse');
+    const vis   = document.getElementById('morseVis');
+    const icon  = document.getElementById('morseIcon');
+    const text  = document.getElementById('morseText');
+
+    if (isPlaying) {
+      audio.pause();
+      icon.textContent = '▶'; text.textContent = 'Escuchar transmisión';
+      vis.classList.remove('morse-playing'); isPlaying = false;
+    } else {
+      audio.play().catch(() => { text.textContent = 'Error al cargar audio'; });
+      icon.textContent = '⏸'; text.textContent = 'Pausar';
+      vis.classList.add('morse-playing'); isPlaying = true;
+    }
+  }
+
+  document.getElementById('audioMorse').addEventListener('ended', () => {
+    document.getElementById('morseIcon').textContent = '▶';
+    document.getElementById('morseText').textContent = 'Escuchar transmisión';
+    document.getElementById('morseVis').classList.remove('morse-playing');
+    isPlaying = false;
+  });
+</script>
+</body>
+</html>
